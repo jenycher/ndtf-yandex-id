@@ -1,0 +1,20 @@
+<h1>Профиль пользователя</h1>
+
+<% if (user) { %>
+    <table border="1" cellpadding="5">
+        <% if (user.photos && user.photos[0]) { %>
+            <tr><th>Фотография</th><td><img src="<%= user.photos[0].value %>" width="100"></td></tr>
+        <% } %>
+        <tr><th>Отображаемое имя</th><td><%= user.displayName || '' %></td></tr>
+        <tr><th>Фамилия</th><td><%= (user.name && user.name.familyName) || '' %></td></tr>
+        <tr><th>Имя</th><td><%= (user.name && user.name.givenName) || '' %></td></tr>
+        <tr><th>Пол</th><td><%= user.gender || '' %></td></tr>
+        <tr><th>Логин</th><td><%= user.username || (user.id && user.id.replace(/^yandex\//, '')) || '' %></td></tr>
+        <tr><th>ID</th><td><%= user.id || '' %></td></tr>
+        <tr><th>E-mail</th><td><%= (user.emails && user.emails[0] && user.emails[0].value) || '' %></td></tr>
+    </table>
+    <a href="/">На главную</a>
+    <a href="/logout">Выйти</a>
+<% } else { %>
+    <h3>Пожалуйста, <a href="/login">войдите в систему</a></h3>
+<% } %>
